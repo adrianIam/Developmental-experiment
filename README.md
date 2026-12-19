@@ -66,3 +66,23 @@ Adapted procedures are labelled and should not be treated as exact replications.
 Clinical or specialist laboratory procedures require the appropriate setting.
 The research audit in docs records corrections and remaining source gaps.
 
+
+## Growth tracker
+
+The header links to `public/growth/index.html`, which Vite copies unchanged
+to the Pages build. The tracker loads its own styles and scripts.
+It starts empty. Profile setup offers a saved calendar birth date for
+confirmation. Subsequent profile edits do not change the calendar.
+
+The tracker stores one profile and its measurements in the current browser
+under `developmental-calendar.growth.v1`. Other users of the same browser
+profile can see these records. Export CSV before clearing site data.
+**Baby profile → Clear tracker data** removes just the tracker record.
+
+The local reference data in `who.js` comes from the WHO Child Growth Standards
+expanded percentile tables for girls and boys. The arrays are ordered by
+[weight](https://www.who.int/tools/child-growth-standards/standards/weight-for-age),
+[length/height](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age)
+and [head circumference](https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age).
+Each day from 0 through 1827 contains L, M, S, P5, P25, P50, P75 and P95.
+Percentile estimates use the LMS transformation and normal distribution.

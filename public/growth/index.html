@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Growth tracker · Sprout</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <path d="M19 34Q23 20 10 16" stroke="#107b59" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M20 24Q1 26 2 9Q20 8 20 24" fill="#159368" />
+            <path d="M19 23Q18 4 38 4Q39 23 19 23" fill="#67b576" />
+            <path d="M19 29Q20 19 28 14" stroke="#107b59" stroke-width="3" stroke-linecap="round" /></svg
+          >Sprout
+        </div>
+        <div class="group">
+          <button
+            id="help"
+            aria-label="About this tracker"
+            title="About this tracker"
+            data-icon="help"
+          ></button
+          ><i></i
+          ><button id="profile">
+            <span class="avatar" data-icon="baby"></span><span id="name">Baby profile</span
+            ><span data-icon="down"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <a class="return" href="../">Back to Study Timeline</a>
+      <section id="welcome" hidden>
+        <div class="avatar" data-icon="baby"></div>
+        <h1>Growth tracker</h1>
+        <p>
+          Track weight, height and head circumference from birth to five years. Choose a birth date and a
+          WHO chart to get started.
+        </p>
+        <button class="primary" id="create">Set up baby profile</button>
+      </section>
+      <div id="tracker" hidden>
+        <div class="row intro">
+          <div class="group"><h1>Growth tracker</h1></div>
+          <button class="primary" id="add"><span data-icon="plus"></span>Add measurement</button>
+        </div>
+        <section id="card">
+          <div class="row bar">
+            <div class="group" id="tabs">
+              <button data-icon="weight">Weight</button><button data-icon="height">Height</button
+              ><button data-icon="baby">Head</button>
+            </div>
+            <div class="group dates">
+              <div class="group" id="ranges">
+                <button>1M</button><button>3M</button><button>6M</button><button>1Y</button
+                ><button>All</button>
+              </div>
+              <button
+                class="boxed"
+                id="custom"
+                data-icon="calendar"
+                title="Choose dates"
+                aria-label="Choose dates"
+              ></button>
+            </div>
+          </div>
+          <div class="row tools">
+            <strong id="unit"></strong>
+            <div class="group">
+              <button id="scale" data-icon="scale">Auto scale</button><i></i
+              ><button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button
+              ><button id="plus" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button
+              ><button id="reset" data-icon="reset" title="Reset view" aria-label="Reset view"></button
+              ><i></i
+              ><button
+                id="expand"
+                data-icon="expand"
+                title="Expand chart"
+                aria-label="Expand chart"
+              ></button>
+            </div>
+          </div>
+          <div
+            id="plot"
+            tabindex="0"
+            aria-label="Growth chart. Use arrow keys to pan, plus and minus to zoom."
+          >
+            <svg id="graph"></svg>
+            <div id="tip" hidden></div>
+          </div>
+          <div id="axis"></div>
+          <div id="legend"></div>
+        </section>
+        <div class="row sub">
+          <h2>Measurements</h2>
+          <button id="export" data-icon="download">Export CSV</button>
+        </div>
+        <section class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Weight <span>(kg)</span></th>
+                <th>Height <span>(cm)</span></th>
+                <th>Head <span>(cm)</span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="entries"></tbody>
+          </table>
+        </section>
+      </div>
+      <footer class="row">
+        <span data-icon="lock">Saved in this browser only</span
+        ><button id="about" data-icon="info">WHO growth standards</button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button aria-label="Close" id="close" data-icon="close"></button>
+      </div>
+      <form id="form"></form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="who.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

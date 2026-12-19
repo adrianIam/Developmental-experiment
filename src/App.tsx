@@ -11,10 +11,11 @@ import {
   isStartingNow,
 } from "./timeline"
 
-type IconName = "calendar" | "chevron" | "clock" | "search" | "spark" | "check"
+type IconName = "growth" | "calendar" | "chevron" | "clock" | "search" | "spark" | "check"
 
 function Icon({ name, className = "" }: { name: IconName; className?: string }) {
   const paths: Record<IconName, React.ReactNode> = {
+    growth: <path d="M3 3v18h18M6 15l5-6 4 3 6-8" />,
     calendar: (
       <>
         <path d="M6 2v3M18 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
@@ -262,12 +263,18 @@ export default function App() {
             Study<span>Timeline</span>
           </span>
         </a>
-        <div className="header-note">
-          <span className="hidden sm:inline">
-            Developmental research planner
-          </span>
-          <span className="header-dot" />
-          <span>{studies.length} studies</span>
+        <div className="header-actions">
+          <div className="header-note">
+            <span className="hidden md:inline">
+              Developmental research planner
+            </span>
+            <span className="header-dot" />
+            <span>{studies.length} studies</span>
+          </div>
+          <a className="growth-link" href={`${import.meta.env.BASE_URL}growth/index.html`}>
+            <Icon name="growth" className="h-4 w-4" />
+            Growth tracker
+          </a>
         </div>
       </header>
 
