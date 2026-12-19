@@ -616,7 +616,7 @@ $("profile").onclick = $("create").onclick = () => {
   const note = editing
     ? "Changing the birth date updates ages and percentiles. Measurement dates stay the same."
     : prefill
-      ? "Check the birth date saved on Study Timeline. Changes here only affect the tracker."
+      ? "Check the birth date saved in the Sprout calendar. Changes here only affect the tracker."
       : "Choose the chart to use for percentile calculations."
   modal(
     "Baby profile",
@@ -647,7 +647,7 @@ $("profile").onclick = $("create").onclick = () => {
     $("clear").onclick = () =>
       modal(
         "Clear tracker data?",
-        "<p>This permanently removes the profile and all measurements from this browser. Your Study Timeline birth date stays saved.</p>",
+        "<p>This permanently removes the profile and all measurements from this browser. The Sprout calendar keeps its saved birth date.</p>",
         () => {
           try {
             localStorage.removeItem(storageKey)

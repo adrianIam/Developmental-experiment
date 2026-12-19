@@ -1,6 +1,6 @@
-# Developmental Calendar
+# Sprout
 
-A React and Vite calendar of developmental studies.
+A calendar of developmental studies and a browser-local growth tracker.
 
 ## Run locally
 

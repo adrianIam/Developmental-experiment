@@ -255,13 +255,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#f5f4ef] text-[#182824]">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Study Timeline home">
-          <span className="brand-mark">
-            <Icon name="spark" className="h-5 w-5" />
-          </span>
-          <span>
-            Study<span>Timeline</span>
-          </span>
+        <a className="brand" href="#" aria-label="Sprout home">
+          <img src={`${import.meta.env.BASE_URL}sprout.svg`} width="38" height="38" alt="" />
+          Sprout
         </a>
         <div className="header-actions">
           <div className="header-note">
@@ -497,7 +493,7 @@ export default function App() {
         </section>
       </main>
       <footer>
-        <p>Study Timeline</p>
+        <p>Sprout</p>
         <span>For research planning and educational use</span>
       </footer>
     </div>
